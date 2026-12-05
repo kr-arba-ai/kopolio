@@ -25,6 +25,24 @@ ARP resolution, switching, routing, ACL/NAT processing, and application services
 included. It is built for learning networking by doing: type the commands you
 would type on real equipment, and see exactly what the network does with them.
 
+## Screenshots
+
+The Static Routing example lab on the canvas — devices, wired links with port
+labels, and English test-item notes:
+
+<img src="docs/screenshots/topology-static-lab.png" alt="Kopolio canvas with the Static Routing example lab: PCs, switches and routers wired together with test-item notes" width="920">
+
+The NetOS CLI in a router window (`enable`, `show ip route`,
+`show ip interface brief`):
+
+<img src="docs/screenshots/cli-router.png" alt="Router CLI window showing show ip route and show ip interface brief output" width="920">
+
+A PC command-prompt ping in flight — sequential replies, the ICMP packet
+traveling the topology, and the Simulation Panel with event log and signal
+inspector:
+
+<img src="docs/screenshots/pc-ping-simulation.png" alt="PC command prompt running ping while the ICMP packet travels the topology and the Simulation Panel shows the event log and signal inspector" width="920">
+
 ## Features (current build — incomplete)
 
 - **Real CLI, not buttons** — Kopolio NetOS CLI for routers and switches with
