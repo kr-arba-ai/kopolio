@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kopolio logo">
+  <defs>
+    <linearGradient id="lg-core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="lg-link" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 궤도 + 연결선 -->
+  <circle cx="32" cy="32" r="23" fill="none" stroke="#c7d2fe" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>
+  <g stroke="url(#lg-link)" stroke-width="3" stroke-linecap="round">
+    <line x1="32" y1="32" x2="14" y2="14"/>
+    <line x1="32" y1="32" x2="50" y2="14"/>
+    <line x1="32" y1="32" x2="14" y2="50"/>
+    <line x1="32" y1="32" x2="50" y2="50"/>
+  </g>
+
+  <!-- 위성 노드: PC / Server / Switch / PC -->
+  <g>
+    <circle cx="14" cy="14" r="7.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2"/>
+    <rect x="10" y="11" width="8" height="6" rx="1.2" fill="#ffffff"/>
+    <line x1="14" y1="17" x2="14" y2="19" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="50" cy="14" r="7.5" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+    <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round">
+      <line x1="46.5" y1="11.5" x2="53.5" y2="11.5"/>
+      <line x1="46.5" y1="14.5" x2="53.5" y2="14.5"/>
+      <line x1="46.5" y1="17.5" x2="53.5" y2="17.5"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="14" cy="50" r="7.5" fill="#f43f5e" stroke="#ffffff" stroke-width="2"/>
+    <g stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.8 48.2 H17" fill="none"/>
+      <path d="M15.4 46.4 L17.4 48.2 L15.4 50" fill="none"/>
+      <path d="M18.2 51.8 H11" fill="none"/>
+      <path d="M12.6 50 L10.6 51.8 L12.6 53.6" fill="none"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="50" cy="50" r="7.5" fill="#34d399" stroke="#ffffff" stroke-width="2"/>
+    <rect x="46" y="47" width="8" height="6" rx="1.2" fill="#ffffff"/>
+    <line x1="50" y1="53" x2="50" y2="55" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- 중심 라우터 노드 -->
+  <rect x="21" y="21" width="22" height="22" rx="6" fill="url(#lg-core)" stroke="#ffffff" stroke-width="2"/>
+  <g stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+    <line x1="32" y1="32" x2="32" y2="26.8"/>
+    <line x1="32" y1="32" x2="32" y2="37.2"/>
+    <line x1="32" y1="32" x2="26.8" y2="32"/>
+    <line x1="32" y1="32" x2="37.2" y2="32"/>
+  </g>
+  <g fill="#ffffff">
+    <polygon points="30,27.8 34,27.8 32,25"/>
+    <polygon points="30,36.2 34,36.2 32,39"/>
+    <polygon points="27.8,30 27.8,34 25,32"/>
+    <polygon points="36.2,30 36.2,34 39,32"/>
+    <circle cx="32" cy="32" r="1.9"/>
+  </g>
+</svg>

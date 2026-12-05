@@ -1,0 +1,11 @@
+{
+  "name": "kopolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kopolio — web-based network topology simulator with NetOS CLI and routing/L2 signal engine",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/run-tests.mjs"
+  }
+}

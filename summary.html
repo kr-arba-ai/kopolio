@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kopolio — Project Summary</title>
+<style>
+  :root { --ink:#17202b; --muted:#5b7189; --line:#dbe4ef; --accent:#4f46e5; --accent2:#0e9594; --bg:#f4f7fb; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Inter, "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
+  header.hero { background:linear-gradient(120deg,#27356b,#4f46e5 55%,#0e9594); color:#fff; padding:48px 24px 40px; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 20px; }
+  header.hero .wrap { padding:0; }
+  h1 { margin:0 0 8px; font-size:34px; letter-spacing:-.5px; }
+  .hero p { margin:0; opacity:.92; max-width:760px; }
+  .badges { margin-top:18px; display:flex; gap:8px; flex-wrap:wrap; }
+  .badge { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.35); padding:4px 12px; border-radius:999px; font-size:13px; font-weight:700; }
+  main { padding:28px 0 60px; }
+  section.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 28px; margin:0 0 20px; box-shadow:0 2px 10px rgba(23,32,43,.04); }
+  h2 { margin:0 0 14px; font-size:21px; color:var(--accent); border-bottom:2px solid var(--line); padding-bottom:8px; }
+  h3 { margin:20px 0 8px; font-size:16px; }
+  ul, ol { margin:6px 0 12px; padding-left:22px; }
+  li { margin:4px 0; }
+  code { background:#eef2ff; color:#3730a3; padding:1px 6px; border-radius:6px; font-family:Consolas, monospace; font-size:.92em; }
+  .muted { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#eef2ff; }
+  .req { counter-reset:req; list-style:none; padding-left:0; }
+  .req li { counter-increment:req; padding-left:36px; position:relative; margin:8px 0; }
+  .req li::before { content:counter(req); position:absolute; left:0; top:1px; width:26px; height:26px; border-radius:50%; background:#e0e7ff; color:#3730a3; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:0 20px 40px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Kopolio — Project Summary</h1>
+    <p>A web-based network topology simulator that clones Packet Tracer–style CLI and engine behavior:
+    routers, L2/L3 switches, PCs and servers with an organic, signal-level simulation, example labs, and a bilingual test runner.</p>
+    <div class="badges">
+      <span class="badge">177 automated tests passing</span>
+      <span class="badge">12 example labs</span>
+      <span class="badge">8 test scenarios (EN/KO)</span>
+      <span class="badge">EN / KO realtime UI</span>
+      <span class="badge">http://localhost:5173</span>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="card">
+  <h2>1. User Instructions (in order given)</h2>
+  <ol class="req">
+    <li>Build <b>Kopolio</b>, a web-based network topology simulator. The router CLI must accept Packet Tracer–style commands exactly as typed, on an engine-based architecture extensible to more device types.</li>
+    <li>Signals must be classified and simulated organically. The first ping must show the ARP timeout (<code>.!!!!</code>, 80%) and later pings <code>!!!!!</code> (100%), like real equipment.</li>
+    <li>Project name is <b>kopolio</b> with a topology-shaped SVG logo and a bright modern redesign. Device icons should use familiar equipment silhouettes in original modern SVG. Avoid copyrighted names: Kopolio model names only in palette sub-labels; <code>KS-9000 SVI</code> becomes <code>KS-9000</code>; switches are named <code>L2 Switch</code>; remove other “L2” expressions; router/server show model name only.</li>
+    <li>Add text notes for test items, build several standard test topologies (labs), verify from actual CLI configuration to operation, and save/load results per file as JSON.</li>
+    <li>The PC must not have a separate Ping-only UI. Implement a real cmd-like CLI, a fake web browser, and server services: web server, DHCP, DNS, NTP, and other Packet Tracer server functions.</li>
+    <li>Top-right language icon; English by default, Korean supported; test cases also in English. The selection border must align centered on the icon.</li>
+    <li>Make the CLI truly identical to the Cisco/Packet Tracer CLI: pressing <code>?</code> shows help immediately without Enter, and OSPF adjacency-establishment logs must appear like real equipment.</li>
+    <li>Packets must be visible from the very start of a simulation. Offset link endpoints slightly from devices so port names do not overlap, and make packets twinkle/sparkle as they move.</li>
+    <li>In STP/RSTP configurations, the blocking side must glow orange.</li>
+    <li>Audit and apply all connection-establishment logs thoroughly (OSPF, EIGRP, BGP, STP) exactly as real equipment emits them.</li>
+    <li>Remove “IOS” wording (Cisco-related naming); just call it <b>CLI</b> / NetOS.</li>
+    <li>Change all example-lab text fields to English.</li>
+    <li>Traffic exchanged between routers/switches themselves (control-plane hellos/BPDUs) must be shown continuously, not only on demand.</li>
+    <li>Add STP and RSTP example labs.</li>
+    <li>Port assignment must work for every device. When many links connect the same pair (like LACP), space them out sequentially instead of overlapping.</li>
+    <li>Fix L3 switch bugs: in interface configuration, <code>no switchport</code> autocomplete did not work, and after <code>no switchport</code>, <code>no sh</code> did not work (although <code>ip address</code> was configured and full <code>no shutdown</code> worked).</li>
+    <li>Link labels showed only “Fa0” — the rest was invisible. Fix the truncated label.</li>
+    <li>Order the port-assignment process as <b>Device 1 → specify port → Device 2 → specify port</b>, so it is not confusing.</li>
+    <li>Ping must print one result at a time, exactly like real equipment (not all at once).</li>
+    <li>Clicking anywhere in the CLI window should focus the prompt. Dragging to copy text must not move the scroll position. Scroll to the bottom when a key is pressed.</li>
+    <li>Change the packet status, event log, signal inspector, and the example-lab “orange port” wording to English.</li>
+    <li>Audit the whole CLI area for Korean text and convert every Korean part to English.</li>
+    <li>Some places do not change when switching EN/KO; judging by refresh fixing it, switching is not realtime. Make it realtime.</li>
+    <li>The native “discard current topology” confirm dialog appeared in Korean (screenshot). Convert dialogs to English.</li>
+    <li>Pressing <b>New</b> should create a completely empty topology; pre-populated devices are annoying.</li>
+    <li>Allow dragging to move many devices at once.</li>
+    <li>Remove the X from the cross-over cable palette icon, and convert its Korean expressions to English.</li>
+    <li>Dragging a node selects its text — prevent that. Clicking the node’s text should allow renaming, and F2 should also rename. The “Close” button was still Korean.</li>
+    <li>Label click still did not enter edit mode (follow-up bug).</li>
+    <li>Commit everything to the built-in git repository, and summarize all instructions and work in English as an HTML file (this document).</li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>2. What Was Built</h2>
+
+  <h3>Simulation engine (<code>js/sim/</code>, <code>js/routing.js</code>, <code>js/engine.js</code>)</h3>
+  <ul>
+    <li>Signal classification and encapsulation model (L1 carrier → Ethernet/ARP → IP/ICMP/NAT → TCP/UDP → DHCP/DNS/HTTP/NTP) with an envelope animation that is visible from the first hop, sparkles while moving, and is labeled by protocol.</li>
+    <li>Organic packet flow: ARP resolution with first-packet timeout (<code>.!!!!</code> → <code>!!!!!</code>), MAC learning, VLAN/trunk filtering, STP computation, routing-table lookup, ACL/NAT/PAT processing, ICMP errors returning along the reverse path, TTL expiry.</li>
+    <li>Ambient control-plane traffic: OSPF/EIGRP/BGP/RIP hellos and keepalives and STP BPDUs continuously travel between adjacent devices (including on blocking/discarding links, as on real equipment), on a separate layer from on-demand packet playback.</li>
+    <li>Device-handler registry so new device types register a handler instead of changing the core.</li>
+  </ul>
+
+  <h3>Devices and models</h3>
+  <table>
+    <tr><th>Device</th><th>Model</th><th>Implemented behavior</th></tr>
+    <tr><td>Router</td><td>KR-1000</td><td>Full NetOS CLI (EXEC/global/interface/routing-process/line modes), static/RIP/OSPF/EIGRP/BGP, ACL, NAT/PAT, ping/traceroute/telnet, NTP client/master, <code>clock set</code>.</td></tr>
+    <tr><td>L2 Switch</td><td>KS-3000</td><td>26 ports, VLAN access/trunk, MAC learning, STP root/blocking, portfast (edge), port-security, SVI, LACP channel-groups.</td></tr>
+    <tr><td>L3 Switch</td><td>KS-9000</td><td>SVIs as gateways, routed ports via <code>no switchport</code>, <code>ip routing</code>, full dynamic routing via the generalized routing engine, DHCP relay via <code>ip helper-address</code>, LACP.</td></tr>
+    <tr><td>PC</td><td>KP-100</td><td>Real command prompt (ping/tracert/ipconfig/arp/route/nslookup/telnet/ntpdate/w32tm…), fake web browser (DNS → TCP → HTTP with clickable links, 404 handling).</td></tr>
+    <tr><td>Server</td><td>KS-100</td><td>Web server with editable pages/ports, DHCP pools (incl. DNS/NTP options in leases), DNS records, NTP server (stratum), service tests.</td></tr>
+  </table>
+  <p class="muted">CLI adjacency/system logs match real equipment formats, e.g. <code>%OSPF-5-ADJCHG: Process 1, Neighbor … from LOADING to FULL, Loading Done</code>, <code>%DUAL-5-NBRCHANGE … is up: new adjacency</code>, <code>%BGP-5-ADJCHANGE: neighbor … Up</code>, <code>%SPANTREE-5-PORTSTATE: Port … entered discarding state</code>, plus link up/down and neighbor-down logs. “IOS” wording was removed everywhere in favor of CLI/NetOS.</p>
+
+  <h3>CLI fidelity details</h3>
+  <ul>
+    <li><code>?</code> shows contextual help instantly without Enter; Tab completion with candidate listing; keyword abbreviation resolution (unique prefix) including after <code>no</code> (<code>no sh</code>, <code>no shut</code>, <code>no ip add</code> all work on router, L2 and L3).</li>
+    <li>Ping output is sequential like real equipment: each attempt’s packet animation plays, then its <code>.</code>/<code>!</code> character (router CLI) or <code>Reply from …</code> line (PC cmd) is printed, then the success-rate/statistics summary.</li>
+    <li>Terminal behavior: click anywhere in the CLI window focuses the prompt without breaking drag-copy selection; auto-scroll follows only when already at the bottom and not selecting text; pressing any key jumps to the bottom.</li>
+  </ul>
+
+  <h3>Canvas, linking, and selection</h3>
+  <ul>
+    <li>Ordered port assignment: click Device 1 → pick its port (step-labelled dialog listing every port with status/VLAN/routed info; used ports disabled) → click Device 2 → pick its port → link created. Works for routers, switches, L3 switches, PC/server (single-port auto-confirmed).</li>
+    <li>Parallel links between the same pair (e.g. LACP bundles) are offset perpendicularly in creation order (0; −8/+8; −16/0/+16…), including endpoints, labels, hit areas, ambient packets, and ping animation paths.</li>
+    <li>STP blocking/discarding halves of links and their endpoints glow orange and blink; <code>show spanning-tree</code> prints <code>blocking</code> (STP) or <code>discarding</code> (RSTP).</li>
+    <li>Selection halo is fitted per device icon and centered on it. Multi-select via Shift+click and rubber-band drag-box; dragging any selected device moves the whole group with relative spacing preserved; group delete is a single undo step.</li>
+    <li>Dragging no longer selects node text (canvas <code>user-select:none</code> + selection clearing). Clicking a device’s name label opens an inline rename editor; <b>F2</b> also renames the selected device (label + hostname), with Enter/blur to commit and Esc to cancel. A browser focus race that instantly closed the editor on real mouse clicks was fixed with <code>preventDefault</code> plus a blur guard.</li>
+    <li>Link port labels show the real short names (<code>Fa0/12</code>, <code>Gi0/1</code>) for switches/L3 (previously L3 always showed “Fa0”).</li>
+  </ul>
+
+  <h3>Labs, notes, and test runner</h3>
+  <ul>
+    <li>12 example labs: Static, RIP, OSPF, EIGRP, BGP, PAT NAT, ACL, VLAN/Trunk, L3 Inter-VLAN, DHCP Relay, STP Redundant, RSTP Rapid-PVST (root bridge priority 4096, portfast edge ports, one discarding port). Every lab includes English text notes with test items and expected results.</li>
+    <li>Text-note palette items can be placed, dragged, edited, and deleted, and persist in topology JSON (<code>.kopolio.json</code>).</li>
+    <li>Test Runner with 8 bilingual (EN/KO) scenarios (Static/RIP/OSPF CLI, L3 Inter-VLAN, DHCP Relay, ACL, NAT/PAT, STP) runnable individually or all, with per-scenario and full-report JSON save/load. Scenarios are shared between the browser runner and the Node tests (<code>runScenarioById(id, 'ko'|'en')</code>).</li>
+    <li><b>New</b> creates a completely empty topology. Replacing a topology (New/lab/file) asks in English first, and the previous state remains restorable via Undo.</li>
+  </ul>
+
+  <h3>Language (EN/KO) — realtime</h3>
+  <ul>
+    <li>English is the default; the top-right toggle persists in <code>kopolio-lang</code>. UI chrome, labs content, panel, inspector, and dynamic window text are English-based with Korean translations.</li>
+    <li>Switching is now realtime (no refresh): static text/titles/placeholders translate both ways, and dynamic surfaces re-render on toggle — event table, signal inspector, event log, open port-picker, and test-runner list. Terminal scrollback intentionally keeps its original language, like a real CLI.</li>
+    <li>All visible Korean was audited and converted to English across the CLI engine outputs, CLI windows, simulation panel/event log/signal inspector, engine event messages, lab descriptions, and native dialogs. (Code comments may remain Korean; they are not user-visible.)</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>3. Verification</h2>
+  <ul>
+    <li><code>node --check</code> passes on all sources.</li>
+    <li><code>node tests/run-tests.mjs</code> — <b>177 passed / 0 failed</b>, covering routing protocols, ACL/NAT, VLAN/STP/RSTP, LACP bundles (no blocking among members), PC cmd ping/ipconfig, HTTP 200/404, NTP sync, OSPF adjacency log wording, <code>?</code> help, <code>no</code> abbreviations and L3 <code>no switchport</code> flow, port-selection helpers, parallel-link offsets, English lab texts, and all 8 bilingual scenarios.</li>
+    <li>Browser-verified at <code>http://localhost:5173</code>: port-selection flow, label-click/F2 rename (including the real-mouse focus race, reproduced and fixed), multi-drag, ambient traffic, sequential ping printing, and EN/KO realtime switching.</li>
+  </ul>
+  <h3>Run it</h3>
+  <ul>
+    <li>Static server: <code>node server.js</code> (or any static server) → open <code>http://localhost:5173</code>.</li>
+    <li>Tests: <code>node tests/run-tests.mjs</code>.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>4. File Map</h2>
+  <table>
+    <tr><th>Path</th><th>Role</th></tr>
+    <tr><td><code>index.html</code></td><td>UI shell: palette, labs menus, simulation panel, status bar, modals.</td></tr>
+    <tr><td><code>js/app.js</code></td><td>Canvas rendering, windows (CLI/PC/server), linking/port picker, rename editor, multi-select drag, simulation playback, i18n, test runner UI.</td></tr>
+    <tr><td><code>js/cli.js</code></td><td>NetOS CLI for router/L2/L3 (modes, completion, <code>?</code> help, adjacency/STP log diffing, NTP/clock).</td></tr>
+    <tr><td><code>js/pccli.js</code></td><td>PC command-prompt engine (ping/tracert/ipconfig/arp/route/nslookup/telnet/NTP) producing real signal traces.</td></tr>
+    <tr><td><code>js/sim/core.js</code></td><td>Packet/signal engine: ping/traceroute, TCP/HTTP, DNS, DHCP (+relay), NTP, NAT/ACL application.</td></tr>
+    <tr><td><code>js/sim/devices/*.js</code></td><td>Per-type handlers (router, switch incl. STP/LACP, L3 switch, endpoint, server).</td></tr>
+    <tr><td><code>js/sim/signals.js</code> · <code>js/sim/registry.js</code></td><td>Signal classification/encapsulation; device-handler registry.</td></tr>
+    <tr><td><code>js/routing.js</code> · <code>js/ip.js</code></td><td>RIB/adjacency computation and ACL/NAT helpers; IP utilities.</td></tr>
+    <tr><td><code>js/topology.js</code></td><td>Device models/factories (KR-1000, KS-3000, KS-9000, KP-100, KS-100), links, parallel offsets, 12 labs, text notes, serialization.</td></tr>
+    <tr><td><code>js/tests/scenarios.js</code></td><td>8 bilingual standard scenarios and JSON reports.</td></tr>
+    <tr><td><code>tests/run-tests.mjs</code></td><td>Node test suite (177 assertions).</td></tr>
+    <tr><td><code>assets/logo.svg</code> · <code>css/style.css</code> · <code>server.js</code></td><td>Topology-shaped logo/favicon; bright modern theme; dev static server.</td></tr>
+  </table>
+</section>
+
+</main>
+<footer>Kopolio — network topology simulator · Summary generated from the full instruction and implementation history.</footer>
+</body>
+</html>
